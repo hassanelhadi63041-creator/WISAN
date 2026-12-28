@@ -8,39 +8,9 @@
   <link rel="icon" type="image/jpeg" href="./icon.jpg" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              950: '#070c17',
-              900: '#0b1324',
-              800: '#111d35',
-              700: '#1a2947',
-              600: '#263a61'
-            },
-            emeraldbrand: {
-              400: '#34d399',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857'
-            },
-            gold: {
-              300: '#f5d982',
-              400: '#e8c059',
-              500: '#d4a238',
-              600: '#b38321'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="./app.css" />
+  <script src="./chart.js"></script>
+  <script src="./lucide.js"></script>
   <style>
     body { font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
@@ -73,31 +43,31 @@
           <input id="loginNameInput" type="text" placeholder="مثال: أحمد" class="w-full bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-600 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-emeraldbrand-500" />
         </div>
         <div>
-          <label for="loginEmailInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">بريد Gmail</label>
+          <label for="loginEmailInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">البريد (اختياري، اكتبه إن كانت لك بيانات سابقة)</label>
           <div class="relative">
             <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="loginEmailInput" type="email" required placeholder="example@gmail.com" dir="ltr" class="w-full bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-600 rounded-xl pr-10 pl-4 py-2.5 text-sm text-left outline-none focus:ring-2 focus:ring-emeraldbrand-500" />
+            <input id="loginEmailInput" type="email" placeholder="example@gmail.com" dir="ltr" class="w-full bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-600 rounded-xl pr-10 pl-4 py-2.5 text-sm text-left outline-none focus:ring-2 focus:ring-emeraldbrand-500" />
           </div>
           <p id="loginError" class="hidden text-xs text-rose-500 mt-1.5"></p>
         </div>
+<div><label for="loginPinInput" class="block text-xs font-semibold mb-1.5">رمز PIN (أول مرة: اختر رمزاً)</label><input id="loginPinInput" type="password" inputmode="numeric" maxlength="8" class="w-full bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-600 rounded-xl px-4 py-2.5 text-sm outline-none" /></div>
 
         <button type="submit" class="w-full flex items-center justify-center gap-2.5 bg-gradient-to-l from-emeraldbrand-600 to-emeraldbrand-500 hover:from-emeraldbrand-700 hover:to-emeraldbrand-600 text-white py-3 px-4 rounded-xl text-sm font-bold shadow-md transition-all">
-          <svg class="w-4 h-4 bg-white rounded-full p-0.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.6 3.9-5.4 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.5 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z"/>
-          </svg>
-          <span>المتابعة باستخدام Gmail</span>
+          <span>دخول</span>
         </button>
       </form>
+<button id="forgotPinBtn" type="button" class="text-xs underline text-slate-400">نسيت الرمز؟</button>
 
       <div class="rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200/80 dark:border-gold-500/20 p-3 flex items-start gap-2.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
         <i data-lucide="shield-check" class="w-4 h-4 shrink-0 text-gold-500 mt-0.5"></i>
-        <span>تسجيل الدخول هنا محلي لحفظ بياناتك منفصلة لكل بريد داخل المتصفح وتجهيز الإرسال إلى Gmail، ولا يتحقق من كلمة مرور Google.</span>
+        <span>بياناتك محفوظة على هذا الجهاز فقط. الرمز يمنع الفضوليين لكنه لا يشفّر البيانات.</span>
       </div>
     </div>
   </div>
 
   <!-- ==================== MAIN APP SHELL ==================== -->
   <div id="appShell" class="hidden">
+<div id="backupBanner" class="hidden fixed top-16 inset-x-3 z-40 p-3 rounded-xl bg-amber-100 text-amber-900 text-xs flex justify-between gap-2 md:mr-64"><span>لم تأخذ نسخة احتياطية منذ مدة.</span><button id="backupNowBtn" class="font-bold underline">احفظ الآن</button></div>
     <!-- Desktop Sidebar -->
     <aside class="hidden md:flex fixed inset-y-0 right-0 w-64 flex-col bg-white dark:bg-navy-900 border-l border-slate-200 dark:border-navy-700/80 z-30">
       <div class="p-4 flex items-center gap-3 border-b border-slate-100 dark:border-navy-700/70">
@@ -646,7 +616,12 @@
                   <option value="AED">الدرهم الإماراتي (د.إ)</option>
                 </select>
               </div>
-              <div class="flex items-center justify-between gap-4">
+              <div class="p-4 rounded-2xl border border-slate-200 dark:border-navy-600 space-y-3 text-sm">
+<label class="flex items-center gap-2"><input id="hideHealthChk" type="checkbox" /> إخفاء قسم الأكل الصحي</label>
+<p class="font-bold">الذكاء الاصطناعي (اختياري، تُرسل جملتك إلى الخادم)</p>
+<input id="aiUrlInput" type="url" dir="ltr" placeholder="Worker URL" class="w-full bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-600 rounded-xl px-4 py-2.5 text-sm outline-none" />
+<input id="aiCodeInput" type="password" dir="ltr" placeholder="Access code" class="w-full bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-600 rounded-xl px-4 py-2.5 text-sm outline-none" /></div>
+<div class="flex items-center justify-between gap-4">
                 <div>
                   <p class="text-sm font-medium">تحميل بيانات تجريبية</p>
                   <p class="text-xs text-slate-500 dark:text-slate-400">اختياري: يملأ التطبيق بأمثلة لتجربة جميع الأقسام</p>
@@ -1806,19 +1781,6 @@
       const saved = sGet(SESSION_KEY);
       if (saved) { try { const u = JSON.parse(saved); if (u && u.email) enterApp(u); } catch (e) {} }
 
-      document.getElementById('loginForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const email = document.getElementById('loginEmailInput').value.trim().toLowerCase();
-        const name = document.getElementById('loginNameInput').value.trim();
-        const err = document.getElementById('loginError');
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !email.endsWith('@gmail.com')) {
-          err.textContent = 'يرجى إدخال بريد ينتهي بـ @gmail.com'; err.classList.remove('hidden'); return;
-        }
-        err.classList.add('hidden');
-        enterApp({ email, name });
-        showToast('مرحباً بك في Wisan');
-      });
-
       document.getElementById('sidebarLogoutBtn').addEventListener('click', logout);
       document.getElementById('settingsLogoutBtn').addEventListener('click', logout);
       document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
@@ -1859,17 +1821,17 @@
         if (!txt) return;
         switchTab('ai');
         document.getElementById('aiMainInput').value = txt;
-        showAiPreview(parseArabicCommand(txt));
+        runAssistant(txt);
         document.getElementById('dashAiInput').value = '';
       });
       document.getElementById('aiMainForm').addEventListener('submit', e => {
         e.preventDefault();
         const txt = document.getElementById('aiMainInput').value.trim();
-        if (txt) showAiPreview(parseArabicCommand(txt));
+        if (txt) runAssistant(txt);
       });
       document.querySelectorAll('[data-ai-example]').forEach(b => b.addEventListener('click', () => {
         document.getElementById('aiMainInput').value = b.dataset.aiExample;
-        showAiPreview(parseArabicCommand(b.dataset.aiExample));
+        runAssistant(b.dataset.aiExample);
       }));
 
       // Exports & Gmail
@@ -1999,6 +1961,78 @@
       document.getElementById('clearAllBtn').addEventListener('click', () => {
         openConfirm('مسح جميع البيانات', 'سيتم إعادة التطبيق فارغاً بالكامل.', () => { const cur = state.currency, dk = state.darkMode; state = createEmptyState(); state.currency = cur; state.darkMode = dk; saveState(); renderAll(); showToast('تم مسح جميع البيانات'); });
       });
+    // ===== Wisan v2 =====
+    const $ = id => document.getElementById(id);
+    saveState = () => { if (!currentUser) return; try { localStorage.setItem(userKey(currentUser.email), JSON.stringify(state)); } catch (e) { alert('تعذّر حفظ البيانات. خذ نسخة JSON الآن من صفحة التقارير.'); } };
+
+    parseArabicCommand = text => {
+      const t = text.trim().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٫]/g, '.');
+      const amount = parseFloat((t.match(/\d+(\.\d+)?/) || [])[0]);
+      if (!(amount > 0)) return null;
+      const who = re => ((t.match(re) || [])[1] || 'شخص');
+      const debt = (debtType, person) => ({ kind: 'debt', debtType, amount, person, note: text, label: debtType === 'owe' ? 'دين جديد عليك' : 'دين جديد لك' });
+      if (/استلفت|تسلفت|تسلف|كريدي|دين عليا?(\s|$)|عليا? دين/.test(t)) return debt('owe', who(/(?:من عند|من|عند|\sل)\s*([^\s\d]{2,})/));
+      if (/سلفت|أقرضت|اقرضت|دين لي|لي دين/.test(t)) return debt('owed', who(/(?:سلفت|أقرضت|اقرضت|عند|\sل)\s*ل?([^\s\d]{2,})/));
+      if (/ادخرت|ادخار|وفرت|(حطيت|أضفت|اضفت).*(إجاز|اجاز|سفر|عطلة)/.test(t)) return { kind: 'deposit_vac', amount, title: 'إيداع في ادخار الإجازة', label: 'إيداع في صندوق ادخار الإجازة' };
+      const tx = (type, category) => ({ kind: 'tx', type, amount, category, title: text, label: `${type === 'income' ? 'دخل' : 'مصروف'} (${getCategoryMeta(category).label})` });
+      if (/راتب|الصالير|الخلصة|دخل |ربحت|مكافأة|عمل حر|قبضت/.test(t)) return tx('income', /حر|مشروع|تصميم/.test(t) ? 'freelance' : /راتب|الصالير|الخلصة/.test(t) ? 'salary' : 'other_inc');
+      const cats = [['healthy_food', /صحي|شوفان|سلطة|خضار|خضرة|فواكه|دايت|بروتين/], ['food', /أكل|اكل|ماكلة|طعام|غداء|غدا|عشاء|عشا|فطور|مقهى|قهوة|مطعم|بقالة|حانوت/], ['transport', /تنقل|وقود|بنزين|مازوط|ليصانص|تاكسي|طاكسي|طوبيس|ترام|قطار|مواصلات|سيارة|طوموبيل/], ['vacation', /إجاز|اجاز|سفر|فندق|رحلة|عطلة/]];
+      return tx('expense', (cats.find(c => c[1].test(t)) || ['other_exp'])[0]);
+    };
+
+    async function runAssistant(text) {
+      const url = sGet('wisan_ai_url'), code = sGet('wisan_ai_code') || '';
+      if (url && navigator.onLine) {
+        try {
+          const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', 'x-code': code }, body: JSON.stringify({ text }) });
+          if (!r.ok) throw 0;
+          const a = await r.json(), local = parseArabicCommand(`${a.amount}`);
+          if (!local) throw 0;
+          if (a.kind === 'debt') return showAiPreview({ kind: 'debt', debtType: a.debtType === 'owed' ? 'owed' : 'owe', amount: local.amount, person: String(a.person || 'شخص'), note: text, label: a.debtType === 'owed' ? 'دين جديد لك' : 'دين جديد عليك' });
+          if (a.kind === 'deposit_vac') return showAiPreview({ kind: 'deposit_vac', amount: local.amount, title: 'إيداع في ادخار الإجازة', label: 'إيداع في صندوق ادخار الإجازة' });
+          const type = a.type === 'income' ? 'income' : 'expense';
+          return showAiPreview({ kind: 'tx', type, amount: local.amount, category: getCategoryMeta(a.category).id, title: text, label: `${type === 'income' ? 'دخل' : 'مصروف'} (${getCategoryMeta(a.category).label})` });
+        } catch (e) { showToast('تعذّر الاتصال بالذكاء الاصطناعي، استُعمل الفهم المحلي'); }
+      }
+      showAiPreview(parseArabicCommand(text));
+    }
+
+    // PIN login
+    const pinKey = e => 'wisan_pin_' + e;
+    const hash = async s => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))), b => b.toString(16).padStart(2, '0')).join('');
+    const loginEmail = () => $('loginEmailInput').value.trim().toLowerCase() || 'local@wisan';
+    $('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = loginEmail(), pin = $('loginPinInput').value, err = $('loginError');
+      const fail = m => { err.textContent = m; err.classList.remove('hidden'); };
+      if (!/^\d{4,8}$/.test(pin)) return fail('الرمز من 4 إلى 8 أرقام');
+      const h = await hash(email + ':' + pin), saved = sGet(pinKey(email));
+      if (saved && saved !== h) return fail('الرمز غير صحيح');
+      if (!saved) sSet(pinKey(email), h);
+      err.classList.add('hidden'); $('loginPinInput').value = '';
+      enterApp({ email, name: $('loginNameInput').value.trim() }); afterEnter();
+    });
+    $('forgotPinBtn').addEventListener('click', () => {
+      const email = loginEmail();
+      if (confirm('سيتم حذف بيانات هذا الحساب نهائياً مع الرمز. متابعة؟')) { sDel(userKey(email)); sDel(pinKey(email)); }
+    });
+
+    function applyHealth() { const off = sGet('wisan_hide_health') === '1'; document.querySelectorAll('[data-tab="health"]').forEach(b => b.style.display = off ? 'none' : ''); $('hideHealthChk').checked = off; }
+    function afterEnter() {
+      applyHealth();
+      const old = Date.now() - Number(sGet('wisan_last_backup') || 0) > 14 * 864e5;
+      $('backupBanner').classList.toggle('hidden', !(old && state.transactions.length));
+    }
+    $('hideHealthChk').addEventListener('change', e => { sSet('wisan_hide_health', e.target.checked ? '1' : '0'); applyHealth(); });
+    const backedUp = () => { sSet('wisan_last_backup', String(Date.now())); $('backupBanner').classList.add('hidden'); };
+    $('downloadJsonBtn').addEventListener('click', backedUp);
+    $('backupNowBtn').addEventListener('click', () => $('downloadJsonBtn').click());
+    for (const [id, k] of [['aiUrlInput', 'wisan_ai_url'], ['aiCodeInput', 'wisan_ai_code']]) { $(id).value = sGet(k) || ''; $(id).addEventListener('change', e => sSet(k, e.target.value.trim())); }
+
+    applyHealth();
+    if (currentUser) { const em = currentUser.email; logout(); if (em !== 'local@wisan') $('loginEmailInput').value = em; }
+    else { try { const k = Object.keys(localStorage).find(k => k.startsWith(DATA_PREFIX) && !k.endsWith('local@wisan')); if (k) $('loginEmailInput').value = k.slice(DATA_PREFIX.length); } catch (e) {} }
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
     });
   </script>
 </body>
